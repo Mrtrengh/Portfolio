@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portföy - Profesyonel Çözümler</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d3748;
+            --accent: #e63946;
+            --bg-dark: #1a202c;
+            --bg-light: #f7fafc;
+            --text-dark: #1a202c;
+            --text-light: #718096;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(230, 57, 70, 0.08) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            50% {
+                transform: translate(-100px, -100px) rotate(180deg);
+            }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-text h1 .accent {
+            color: var(--accent);
+            display: block;
+            font-style: italic;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.3);
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(230, 57, 70, 0.4);
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeIn 1.2s ease-out 0.8s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .visual-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            transform: rotate(-2deg);
+            transition: transform 0.5s ease;
+        }
+
+        .visual-card:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--bg-light);
+            border-radius: 15px;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 8rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(230, 57, 70, 0.1);
+            color: var(--accent);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .skills-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .skill-icon {
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .skill-name {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .about-image {
+            position: relative;
+            height: 500px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--accent) 0%, #d62839 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Portföy</div>
+            <ul class="nav-links">
+                <li><a href="#anasayfa" class="active">Anasayfa</a></li>
+                <li><a href="#hizmetlerimiz">Hizmetlerimiz</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="anasayfa" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    Dijital Dünyada
+                    <span class="accent">Fark Yaratın</span>
+                </h1>
+                <p>
+                    Modern teknolojiler ve yaratıcı çözümlerle işletmenizi bir üst seviyeye taşıyorum. 
+                    Hayallerinizdeki dijital varlığı birlikte oluşturalım.
+                </p>
+                <a href="#iletisim" class="cta-button">Benimle İletişime Geçin</a>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-card">
+                    <div class="stat-grid">
+                        <div class="stat-item">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Tamamlanan Proje</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">30+</span>
+                            <span class="stat-label">Mutlu Müşteri</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">5+</span>
+                            <span class="stat-label">Yıllık Deneyim</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Müşteri Memnuniyeti</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="hakkimda" class="about-section">
+        <div class="section-header">
+            <span class="section-tag">Hakkımda</span>
+            <h2 class="section-title">Kim Ben?</h2>
+            <p class="section-subtitle">
+                Tutkulu bir geliştiriciyim ve dijital dünyada iz bırakmayı seviyorum.
+            </p>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Deneyim ve Uzmanlık</h3>
+                <p>
+                    5+ yıllık deneyimimle web geliştirme, tasarım ve dijital pazarlama alanlarında 
+                    profesyonel çözümler sunuyorum. Her proje benim için yeni bir yaratıcılık fırsatı.
+                </p>
+                <p>
+                    Modern teknolojileri kullanarak, markanızı dijital dünyada en iyi şekilde temsil 
+                    edecek çözümler geliştiriyorum. Müşteri memnuniyeti ve kalite odaklı çalışma 
+                    prensiplerimle projelerinizi hayata geçiriyorum.
+                </p>
+                <div class="skills-list">
+                    <div class="skill-item">
+                        <div class="skill-icon"></div>
+                        <span class="skill-name">Web Geliştirme</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon"></div>
+                        <span class="skill-name">UI/UX Tasarım</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon"></div>
+                        <span class="skill-name">SEO Optimizasyon</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon"></div>
+                        <span class="skill-name">E-Ticaret</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon"></div>
+                        <span class="skill-name">Mobil Uyumlu</span>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon"></div>
+                        <span class="skill-name">Dijital Pazarlama</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                👨‍💻
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="hizmetlerimiz" class="about-section" style="background: white;">
+        <div class="section-header">
+            <span class="section-tag">Hizmetlerimiz</span>
+            <h2 class="section-title">Neler Sunuyorum?</h2>
+            <p class="section-subtitle">
+                İşinizi büyütmek için ihtiyacınız olan tüm dijital çözümler bir arada.
+            </p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem;">
+            <div style="padding: 3rem 2rem; background: var(--bg-light); border-radius: 20px; text-align: center; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                <div style="font-size: 3rem; margin-bottom: 1.5rem;">🌐</div>
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1rem; color: var(--primary);">Web Geliştirme</h3>
+                <p style="color: var(--text-light); line-height: 1.8;">Modern, hızlı ve kullanıcı dostu web siteleri geliştiriyorum.</p>
+            </div>
+            <div style="padding: 3rem 2rem; background: var(--bg-light); border-radius: 20px; text-align: center; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                <div style="font-size: 3rem; margin-bottom: 1.5rem;">🎨</div>
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1rem; color: var(--primary);">UI/UX Tasarım</h3>
+                <p style="color: var(--text-light); line-height: 1.8;">Kullanıcı deneyimini ön planda tutan etkileyici tasarımlar.</p>
+            </div>
+            <div style="padding: 3rem 2rem; background: var(--bg-light); border-radius: 20px; text-align: center; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                <div style="font-size: 3rem; margin-bottom: 1.5rem;">📱</div>
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1rem; color: var(--primary);">Mobil Optimizasyon</h3>
+                <p style="color: var(--text-light); line-height: 1.8;">Tüm cihazlarda mükemmel görünen responsive tasarımlar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="iletisim" class="about-section" style="background: var(--bg-dark); color: white;">
+        <div class="section-header">
+            <span class="section-tag" style="background: rgba(255, 255, 255, 0.1); color: white;">İletişim</span>
+            <h2 class="section-title" style="color: white;">Birlikte Çalışalım</h2>
+            <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.7);">
+                Projeniz için benimle iletişime geçin. Size en kısa sürede dönüş yapacağım.
+            </p>
+        </div>
+        <div style="max-width: 600px; margin: 4rem auto; text-align: center;">
+            <div style="display: grid; gap: 2rem; margin-bottom: 3rem;">
+                <div style="padding: 2rem; background: rgba(255, 255, 255, 0.05); border-radius: 15px;">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">📧</div>
+                    <h4 style="margin-bottom: 0.5rem;">E-posta</h4>
+                    <a href="mailto:info@ornek.com" style="color: var(--accent); text-decoration: none;">info@ornek.com</a>
+                </div>
+                <div style="padding: 2rem; background: rgba(255, 255, 255, 0.05); border-radius: 15px;">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">📱</div>
+                    <h4 style="margin-bottom: 0.5rem;">Telefon</h4>
+                    <a href="tel:+905551234567" style="color: var(--accent); text-decoration: none;">+90 555 123 45 67</a>
+                </div>
+            </div>
+            <a href="mailto:info@ornek.com" class="cta-button" style="display: inline-block;">Hemen İletişime Geç</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo">Portföy</div>
+            <p class="footer-text">© 2024 Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Active navigation link on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Add hover effect to service cards
+        const serviceCards = document.querySelectorAll('[style*="padding: 3rem 2rem"]');
+        serviceCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+                this.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.1)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
